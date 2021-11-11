@@ -1,5 +1,3 @@
-# Big Data Workshop @ FSEGN (2021)
-
 ## Arborescence
     ~
     └──formation/
