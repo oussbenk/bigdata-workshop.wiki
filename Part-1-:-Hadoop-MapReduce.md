@@ -19,36 +19,39 @@ Tester les deux programmes sur le disque local (avec les redirections ou *pipes*
 **Remarque :** La commande `sort` joue le rôle de *shuffle* dans Hadoop.
 
 Seules les 50 premières lignes du dataset sont testées. On suppose que le repertoire de travail courant est `code/`
-```
+```sh
 	head -50 ../data/purchases.txt | ./mapper.py | sort | ./reducer.py
 ```
 
 ## B. Utilisation de Hadoop pour MapReduce 
 1. Créer un répertoire "myinput" sur le HDFS de Hadoop 
-
-	`hadoop fs -mkdir myinput`
-
+```sh
+	hadoop fs -mkdir myinput
+```
 2. Mettre le fichier sur le HDFS (rep. de travail courant `code/`)
-
-	`hadoop fs -put ../data/purchases.txt myinput`
-
+```sh
+	hadoop fs -put ../data/purchases.txt myinput
+```
 3. Vérifier la présence du fichier sur HDFS
-
-	`hadoop fs -ls myinput`
+```sh
+	hadoop fs -ls myinput
+```
 	
 4. Lancer le MapReduce sur Hadoop (rep. de travail courant `code/`)
-
-	`hadoop jar /usr/lib/hadoop-0.20-mapreduce/contrib/streaming/hadoop-streaming-2.6.0-mr1-cdh5.13.0.jar -mapper mapper.py -reducer reducer.py -file mapper.py -file reducer.py -input myinput -output joboutput`
+```sh
+	hadoop jar /usr/lib/hadoop-0.20-mapreduce/contrib/streaming/hadoop-streaming-2.6.0-mr1-cdh5.13.0.jar -mapper mapper.py -reducer reducer.py -file mapper.py -file reducer.py -input myinput -output joboutput
+```
 
 5. Afficher le fichier résultat à partir de HDFS (fichier nommé par défaut `part-00000`)
-
-	`hadoop fs -cat joboutput/part-00000`
+```sh
+	hadoop fs -cat joboutput/part-00000
+```
 
 6. Charger les fichiers résultats à partir de HDFS sur le disque local (rep. de travail courant `code/`)
 
 **Remarque :** Les fichiers résultats sont disponibles en téléchargement sous `data/` (voir arborescence en haut)
-```
-  hadoop fs -get joboutput ../data/
+```sh
+	hadoop fs -get joboutput ../data/
 ```
 
 ## :warning: Annexes
