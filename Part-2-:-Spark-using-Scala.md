@@ -40,29 +40,55 @@
 
 >    Deux nouveaux chemins sont ajoutés à PATH -> /opt/spark/bin/ ET /opt/spark/sbin/
 
+# B. Lancement du shell Spark
+**Remarque :** On suppose être sous le dossier `/opt/spark/bin/` (vérifier le répertoire courant de travail avec la commande `pwd`)
+
     ./spark-shell
-
-## Tester avec Spark
-
-### Exemple 3
-```scala
-val rdd1 = sc.setFile("/home/nom_user/hello.txt")
-rdd1.count
+```
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 3.2.0
+      /_/
+          
+Using Scala version 2.12.15 (OpenJDK 64-Bit Server VM, Java 11.0.11)
+Type in expressions to have them evaluated.
+Type :help for more information.
+scala> ▋
 ```
 
-### Exemple 2
+#C. Manipulation de Spark avec Scala
+
+## Exemple 1
+Choisir un fichier texte et l'affecter via *Spark Context* (sc) dans un RDD (changer le nom du fichier `hello.txt` par un fichier existant) 
 ```scala
-val list1 = List("apple","banana","orange")
-val rdd2 = sc.parallelize(list1)
-rdd2.collect
+scala> val rdd1 = sc.textFile("/home/oussama/hello.txt")
+rdd1: org.apache.spark.rdd.RDD[String] = /home/oussama/hello.txt MapPartitionsRDD[1] at textFile at <console>:23
+
+scala> rdd1.count
+res0: Long = 3
 ```
+
+## Exemple 2
+```scala
+scala> val list1 = List("apple","banana","orange")
+scala> val rdd2 = sc.parallelize(list1)
+scala> rdd2.collect
+```
+
+## Exemple 3
 ```scala
 scala> val rdd4 = sc.textFile("/home/oussama/hello.txt")
 rdd4: org.apache.spark.rdd.RDD[String] = /home/oussama/hello.txt MapPartitionsRDD[20] at textFile at <console>:23
-```
+
 scala> rdd4.collect
 res9: Array[String] = Array(Bonjour tout le monde Big Data, Formation Big Data Jour Jour, Jour 2)
+```
 
+## Exemple 4 (Différence entre `.map`et `flatMap`)
+
+```scala
 scala> val count1 = rdd4.flatMap(line => line.split(" "))
 count1: org.apache.spark.rdd.RDD[String] = MapPartitionsRDD[21] at flatMap at <console>:23
 
@@ -74,7 +100,9 @@ count2: org.apache.spark.rdd.RDD[(String, Int)] = MapPartitionsRDD[22] at map at
 
 scala> count2.collect
 res11: Array[(String, Int)] = Array((Bonjour,1), (tout,1), (le,1), (monde,1), (Big,1), (Data,1), (Formation,1), (Big,1), (Data,1), (Jour,1), (Jour,1), (Jour,1), (2,1))
+```
 
+## Exemple 5 (Opération Reduce avec `reduceByKey`)
 scala> val count3 = count2.reduceByKey(_+_)
 count3: org.apache.spark.rdd.RDD[(String, Int)] = ShuffledRDD[23] at reduceByKey at <console>:23
 
