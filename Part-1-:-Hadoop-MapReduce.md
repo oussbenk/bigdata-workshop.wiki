@@ -12,6 +12,7 @@
             ├── joboutput3		(magasin ayant le chiffre d'affaire max; voir "reducer2.py")
             │   └── part-00000
             └── purchases.txt       (dataset)
+**Remarque :** Les fichiers sont disponbiles en téléchargement depuis le [dépôt principal :arrow_double_down:](https://github.com/oussbenk/bigdata-workshop)
 
 ## A. Test des scripts MapReduce sur disque local (sans Hadoop)
 Tester les deux programmes sur le disque local (avec les redirections ou *pipes*)
