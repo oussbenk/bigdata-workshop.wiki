@@ -146,7 +146,7 @@ scala> count3.saveAsTextFile("/home/oussama/resultat-spark")
 (Data,2)
 ```
 
-## Exemple 6 (Différence entre `.map`et `.flatMap`)
+## Exemple 6 (Différence entre `.map` et `.flatMap`)
 ```scala
 scala> val rddmap = sc.parallelize(List("test1 test2", "test3 test4", "test5 test6"))
 rddmap: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[28] at parallelize at <console>:23
