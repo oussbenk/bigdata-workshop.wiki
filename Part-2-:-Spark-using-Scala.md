@@ -133,6 +133,18 @@ scala> count3.saveAsTextFile("/home/oussama/resultat-spark")
     /home/oussama/resultat-spark/
     └── part-00000
 ```
+* Contenu du fichier `part-00000`
+```
+(monde,1)
+(Big,2)
+(le,1)
+(2,1)
+(tout,1)
+(Bonjour,1)
+(Jour,3)
+(Formation,1)
+(Data,2)
+```
 
 ## Exemple 6 (Différence entre `.map`et `.flatMap`)
 ```scala
@@ -180,9 +192,7 @@ scala> dataframeSQL.show()
 ```
 
 ```scala
-    scala> spark.sql("SELECT count(*) FROM personnes").show
-```
-```
+scala> spark.sql("SELECT count(*) FROM personnes").show
 +--------+
 |count(1)|
 +--------+
