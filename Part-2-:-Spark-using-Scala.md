@@ -1,20 +1,35 @@
-## Spark
-### A. Installation et Configuration de Spark
+# A. Installation et Configuration de Spark
+1- Mise à jour de la base des téléchargements sous Ubuntu
+
     sudo apt update
 
+2- Vérification si Java est installé et bien configuré (si la commande donne une version de Java ignorer l'étape suivante)
+ 
     java -version
-    
+
+3- Installation de Java
+ 
     sudo apt install default-jdk
+
+4- Installation de Scala
 
     sudo apt install scala
 
+5- Téléchargement de Spark (vérifier le lien depuis le site de Spark)
+
     wget https://dlcdn.apache.org/spark/spark-3.0.3/spark-3.0.3-bin-hadoop2.7.tgz
 
+6- Décompression de l'archive Spark
+
     sudo tar -xvzf spark-3.0.3-bin-hadoop2.7.tgz
+
+7- Déplacement du dossier décompressé vers `/opt/spark/`
 
     sudo mv spark-3.0.3-bin-hadoop2.7 /opt/spark
 
     cd /opt/spark
+
+8- Exportation du chemin de Spark dans la variable d'environnement `PATH`
 
     export SPARK_HOME=/opt/spark
 
@@ -23,10 +38,7 @@
     echo $PATH
 >  /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:SPARK_HOME/bin:SPARK_HOME/sbin
 
-    ls
->   <pre><font color="#3465A4"><b>bin</b></font>   <font color="#3465A4"><b>data</b></font>      <font color="#3465A4"><b>jars</b></font>        LICENSE   NOTICE  <font color="#3465A4"><b>R</b></font>          RELEASE  <font color="#3465A4"><b>yarn</b></font>
-<font color="#3465A4"><b>conf</b></font>  <font color="#3465A4"><b>examples</b></font>  <font color="#3465A4"><b>kubernetes</b></font>  <font color="#3465A4"><b>licenses</b></font>  <font color="#3465A4"><b>python</b></font>  README.md  <font color="#3465A4"><b>sbin</b></font>
-</pre>
+>    Deux nouveaux chemins sont ajoutés à PATH -> /opt/spark/bin/ ET /opt/spark/sbin/
 
     ./spark-shell
 
