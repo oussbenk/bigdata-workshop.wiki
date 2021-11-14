@@ -80,8 +80,13 @@ res0: Long = 3
 ## Exemple 2
 ```scala
 scala> val list1 = List("apple","banana","orange")
+list1: List[String] = List(apple, banana, orange)
+
 scala> val rdd2 = sc.parallelize(list1)
+rdd2: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[2] at parallelize at <console>:24
+
 scala> rdd2.collect
+res1: Array[String] = Array(apple, banana, orange)
 ```
 
 ## Exemple 3
