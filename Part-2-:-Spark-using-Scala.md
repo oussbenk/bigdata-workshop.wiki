@@ -58,7 +58,7 @@ Type :help for more information.
 scala> ▋
 ```
 
-#C. Manipulation de Spark avec Scala
+# C. Manipulation de Spark avec Scala
 
 ## Exemple 1
 Choisir un fichier texte et l'affecter via *Spark Context* (sc) dans un RDD (changer le nom du fichier `hello.txt` par un fichier existant) 
@@ -69,6 +69,13 @@ rdd1: org.apache.spark.rdd.RDD[String] = /home/oussama/hello.txt MapPartitionsRD
 scala> rdd1.count
 res0: Long = 3
 ```
+
+**Remarque :** Contenu du fichier `hello.txt`
+> Bonjour tout le monde Big Data
+> 
+> Formation Big Data Jour Jour
+> 
+> Jour 2
 
 ## Exemple 2
 ```scala
@@ -86,7 +93,7 @@ scala> rdd4.collect
 res9: Array[String] = Array(Bonjour tout le monde Big Data, Formation Big Data Jour Jour, Jour 2)
 ```
 
-## Exemple 4 (Différence entre `.map`et `flatMap`)
+## Exemple 4 (Opération *Map*)
 
 ```scala
 scala> val count1 = rdd4.flatMap(line => line.split(" "))
@@ -102,20 +109,28 @@ scala> count2.collect
 res11: Array[(String, Int)] = Array((Bonjour,1), (tout,1), (le,1), (monde,1), (Big,1), (Data,1), (Formation,1), (Big,1), (Data,1), (Jour,1), (Jour,1), (Jour,1), (2,1))
 ```
 
-## Exemple 5 (Opération Reduce avec `reduceByKey`)
+## Exemple 5 (Opération *Reduce*)
+```scala
 scala> val count3 = count2.reduceByKey(_+_)
 count3: org.apache.spark.rdd.RDD[(String, Int)] = ShuffledRDD[23] at reduceByKey at <console>:23
 
 scala> count3.collect
 res12: Array[(String, Int)] = Array((monde,1), (Big,2), (le,1), (2,1), (tout,1), (Bonjour,1), (Jour,3), (Formation,1), (Data,2))
+```
 
+* Sauvegarde du résultat de MapReduce dans un répertoire
+
+```scala
 scala> count3.saveAsTextFile("/home/oussama/resultat-spark")
+```
 
 ```
     /home/oussama/resultat-spark/
     └── part-00000
 ```
 
+## Exemple 6 (Différence entre `.map`et `.flatMap`)
+```scala
 scala> val rddmap = sc.parallelize(List("test1 test2", "test3 test4", "test5 test6"))
 rddmap: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[28] at parallelize at <console>:23
 
@@ -124,19 +139,31 @@ res16: Array[Array[String]] = Array(Array(test1, test2), Array(test3, test4), Ar
 
 scala> rddmap.flatMap(x => x.split(" ")).collect
 res17: Array[String] = Array(test1, test2, test3, test4, test5, test6)
+```
 
-### Data Frames
+## Exemple 7 (Data Frames)
+
+```scala
 scala> val rdd = sc.parallelize(List((1, "toto", "yoyo"),(2,"titi","jiji"),(3,"tata","nono")))
 rdd: org.apache.spark.rdd.RDD[(Int, String, String)] = ParallelCollectionRDD[33] at parallelize at <console>:23
-
+```
+* Transformation en Data Frame
+```scala
 scala> val dataframe = rdd.toDF("id","nom","prénom")
 dataframe: org.apache.spark.sql.DataFrame = [id: int, nom: string ... 1 more field]
+```
 
+* Manipulation et requêtage (SQL) du Data Frame
+
+```scala
 scala> dataframe.createOrReplaceTempView("personnes")
 
 scala> val dataframeSQL = spark.sql("select * from personnes")
 dataframeSQL: org.apache.spark.sql.DataFrame = [id: int, nom: string ... 1 more field]
+```
+* Affichage du résultat de la requête `SELECT`
 
+```scala
 scala> dataframeSQL.show()
 +---+----+------+
 | id| nom|prénom|
@@ -145,6 +172,8 @@ scala> dataframeSQL.show()
 |  2|titi|  jiji|
 |  3|tata|  nono|
 +---+----+------+
+```
+
 ```scala
     scala> spark.sql("SELECT count(*) FROM personnes").show
 ```
